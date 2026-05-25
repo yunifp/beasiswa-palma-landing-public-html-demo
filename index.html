@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <link rel="icon" type="image/svg+xml" href="https://palma-landing-page.nos.wjv-1.neo.id/logo.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T041930Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=1c7a1ca07e86fbfe0ac2a0ecbb799cf2b2e07e4492015f493273327755e4c122">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEASISWA SDM SAWIT</title>
+  <script type="module" crossorigin="" src="./img/index-DfuC201y.js"></script>
+  <link rel="stylesheet" crossorigin="" href="./img/index-DAIkql5u.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <style>
+    /* Atur posisi relatif pada slide agar teks di dalamnya bisa diatur lokasinya */
+    .swiper-slide {
+      position: relative;
+    }
+
+    /* Pastikan gambar ada di lapisan paling bawah */
+    .swiper-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Efek gradasi gelap (scrim) dari kiri ke kanan agar teks putih terbaca jelas */
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0) 100%);
+      z-index: 1;
+    }
+
+    .slide-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+      z-index: 2;
+      width: 90%;
+      max-width: 800px;
+    }
+
+    .slide-content h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+      font-family: Arial, sans-serif;
+      font-weight: bold;
+    }
+
+    .slide-content p {
+      font-size: 18px;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    /* Desain Tombol ala LPDP */
+    .btn-orange {
+      display: inline-block;
+      background-color: #ff6b35;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-orange:hover {
+      background-color: #e55a2b;
+    }
+
+    /* --- DESAIN TOMBOL --- */
+    .btn-green {
+      background-color: #2b7a38;
+      color: white;
+      padding: 10px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .btn-outline {
+      background-color: white;
+      color: #333;
+      padding: 10px 24px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    /* --- BACKGROUND MODAL (OVERLAY GELAP) --- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+    }
+
+    /* --- KOTAK MODAL --- */
+    .modal-box {
+      background-color: white;
+      width: 90%;
+      max-width: 800px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* --- HEADER MODAL (HIJAU) --- */
+    .modal-header {
+      background-color: #2b7a38;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .modal-header .badge {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      display: inline-block;
+      margin-bottom: 5px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .close-icon {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: none;
+      font-size: 20px;
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    /* --- ISI MODAL (BODY) --- */
+    .modal-body {
+      padding: 20px 30px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .modal-columns {
+      display: flex;
+      gap: 30px;
+    }
+
+    .modal-columns .col {
+      flex: 1;
+    }
+
+    .title-section {
+      color: #2b7a38;
+      border-bottom: 2px solid #f0a500;
+      padding-bottom: 10px;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+
+    .modal-list {
+      padding-left: 20px;
+      line-height: 1.6;
+      color: #444;
+    }
+
+    .modal-list li {
+      margin-bottom: 10px;
+      text-align: justify; /* MEMBUAT TEKS RATA KIRI KANAN */
+    }
+    
+    /* GAYA UNTUK LINK DOWNLOAD TEMPLATE */
+    .link-download {
+      color: #0b57d0;
+      font-size: 12px;
+      font-weight: bold;
+      text-decoration: none;
+      margin-left: 8px;
+      display: inline-block;
+    }
+    .link-download:hover {
+      text-decoration: underline;
+      color: #0842a0;
+    }
+
+    /* --- FOOTER MODAL --- */
+    .modal-footer {
+      padding: 15px 30px;
+      background-color: #f9f9f9;
+      border-top: 1px solid #ddd;
+      display: flex;
+      justify-content: flex-end; /* Rata kanan */
+      gap: 12px; /* Jarak antar tombol */
+      flex-wrap: wrap; /* Supaya rapi jika tombol banyak */
+    }
+
+    .kontak-section {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 0;
+    }
+
+    /* --- HEADER (Judul & Garis Bawah) --- */
+    .kontak-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .kontak-header h2 {
+      font-size: 32px;
+      color: #2b5d34;
+      margin: 0 0 10px 0;
+    }
+
+    .kontak-header .underline {
+      width: 50px;
+      height: 4px;
+      background-color: #f39c12;
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    /* --- KOTAK UTAMA (CARD) --- */
+    .kontak-card {
+      display: flex;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #fff;
+    }
+
+    .map-side {
+      flex: 6.5;
+      background-color: #f4f4f4;
+      min-height: 400px;
+      border-right: 1px solid #e0e0e0;
+    }
+
+    .map-side iframe {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      display: block;
+    }
+
+    /* --- BAGIAN KANAN (INFO KONTAK) --- */
+    .info-side {
+      flex: 3.5;
+      padding: 30px;
+      background-color: #fcfcfc;
+    }
+
+    .info-side h3 {
+      color: #2b5d34;
+      font-size: 16px;
+      line-height: 1.5;
+      margin: 0 0 15px 0;
+      font-weight: bold;
+    }
+
+    .info-side .divider {
+      height: 2px;
+      background-color: #f39c12;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 15px;
+    }
+
+    .info-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .icon-box {
+      background-color: #e8f3eb;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-right: 15px;
+      flex-shrink: 0;
+    }
+
+    .icon-box svg {
+      width: 18px;
+      height: 18px;
+      fill: #2b5d34;
+    }
+
+    .info-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-label {
+      font-size: 11px;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+      font-weight: bold;
+    }
+
+    .info-value {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    /* =========================================
+       MEDIA QUERIES KHUSUS RESPONSIVE
+       ========================================= */
+       
+    /* Untuk Tablet & Laptop Kecil */
+    @media (max-width: 1024px) {
+      .tentang-grid {
+        grid-template-columns: 1fr 300px !important;
+      }
+      .jalur-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+      }
+    }
+
+    /* Untuk Mobile / HP */
+    @media (max-width: 768px) {
+      /* Navbar */
+      .nav-inner {
+        flex-direction: column !important;
+        height: auto !important;
+        padding: 12px 16px !important;
+      }
+      .nav-links {
+        margin-top: 10px;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px !important;
+      }
+      .nav-links a {
+        font-size: 0.8rem !important;
+        padding: 6px 8px !important;
+      }
+
+      /* Hero Slider */
+      .slide-content h2 {
+        font-size: 26px !important;
+        margin-bottom: 10px;
+      }
+      .slide-content p {
+        font-size: 14px !important;
+        margin-bottom: 20px;
+      }
+      .btn-orange {
+        padding: 10px 20px;
+        font-size: 14px;
+      }
+
+      /* Tentang Section */
+      .tentang-grid {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+      }
+
+      /* Jalur Pendaftaran */
+      .jalur-grid {
+        grid-template-columns: 1fr !important;
+      }
+
+      /* Kontak */
+      .kontak-card {
+        flex-direction: column;
+      }
+      .map-side {
+        min-height: 250px;
+        border-right: none;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      .map-side iframe {
+        min-height: 250px;
+      }
+
+      /* Modal */
+      .modal-columns {
+        flex-direction: column !important;
+        gap: 15px !important;
+      }
+      .modal-body {
+        padding: 15px 20px;
+      }
+      .modal-header h3 {
+        font-size: 20px !important;
+      }
+      /* Footer Modal Mobile */
+      .modal-footer {
+        flex-direction: column-reverse;
+      }
+      .btn-outline {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+  <div id="root">
+    <div class="font-inter">
+      <style>
+        *,
+        *::before,
+        *::after {
+          box-sizing: border-box;
+          margin: 0;
+          padding: 0;
+        }
+
+        html {
+          scroll-behavior: smooth;
+        }
+
+        body {
+          font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+          color: #1a1a1a;
+          background: #f9fbe7;
+          line-height: 1.6;
+        }
+      </style>
+      
+      <nav
+        style="position: fixed; top: 0px; left: 0px; right: 0px; z-index: 100; background: rgb(255, 255, 255); box-shadow: rgba(0, 0, 0, 0.08) 0px 1px 4px; transition: box-shadow 0.3s;">
+        <div class="nav-inner"
+          style="max-width: 1280px; margin: 0px auto; padding: 0px 24px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+          <div style="display: flex; align-items: center; flex-shrink: 0; cursor: pointer;">
+            <img alt="BPDP Logo"
+              src="https://palma-landing-page.nos.wjv-1.neo.id/logo.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T042103Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=5d083d0a65cebcacc122d10a9884a9b686b390fb0f139c06d89df19ea529cf9e" style="height: 40px; width: auto;">
+          </div>
+          <div class="nav-links" style="display: flex; align-items: center; gap: 24px;">
+            <div style="display: flex; align-items: center; gap: 8px;">
+              <a href="#beranda"
+                style="text-decoration: none; color: rgb(68, 68, 68); font-size: 0.9rem; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: color 0.2s, background 0.2s; cursor: pointer;">Beranda</a>
+              <a href="#jalur-pendaftaran"
+                style="display: block; text-decoration: none; color: rgb(68, 68, 68); font-size: 0.9rem; font-weight: 500; padding: 10px 12px; border-radius: 6px; cursor: pointer;">
+                Jalur Pendaftaran
+              </a>
+              <a href="#kontak"
+                style="text-decoration: none; color: rgb(68, 68, 68); font-size: 0.9rem; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: color 0.2s, background 0.2s; cursor: pointer;">Kontak</a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <section id="beranda" style="margin-top: 64px;">
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <img alt="Penyuluh " src="https://palma-landing-page.nos.wjv-1.neo.id/image11.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T042124Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=4140fcbaab7590534906daae5c73244935b879dbd9c81e5a57d179e161c74751">
+              <div class="overlay"></div>
+              <div class="slide-content">
+                <h2>BEASISWA SDM SAWIT 2026</h2>
+                <p>Mohon menunggu jadwal pembukaan pendaftaran beasiswa. Anda punya cukup waktu untuk mempersiapkan
+                  dokumen persyaratan. Untuk informasi lebih lanjut dapat mengakses website ini secara berkala.</p>
+                <a href="#" class="btn-orange">Baca Panduan</a>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <img alt="Penyuluh " src="https://palma-landing-page.nos.wjv-1.neo.id/image2.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T042136Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=9a2f88989a624c6ca6502c5973ca4de4788ca12986d0cfb9665d387da1fb20e2">
+              <div class="overlay"></div>
+              <div class="slide-content">
+                <h2>Lembaga Pendidikan dan Program Studi</h2>
+                <p>Program beasiswa pengembangan sumber daya manusia perkebunan kelapa sawit didukung lembaga
+                  pendidikan/perguruan tinggi yang berdedikasi tinggi terhadap pengembangan industri kelapa sawit dan
+                  program studi yang terakreditasi</p>
+              </div>
+            </div>
+            <div class="swiper-slide">
+              <img alt="Penyuluh " src="https://palma-landing-page.nos.wjv-1.neo.id/image1.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T041633Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=2c14ba0a0080f2ec56e805d5b5ba1bb4b16ae2da1710d2d54045f8f14335a36e">
+              <div class="overlay"></div>
+              <div class="slide-content">
+                <h2>Kriteria dan Persyaratan</h2>
+                <p>Lulusan SMA/SMK/MA/sederajat atau diploma dengan usia maksimal 23 (dua puluh tiga) tahun bagi
+                  Pekebun, Keluarga Pekebun, Karyawan/Pekerja kelapa sawit, Keluarga Karyawan/Pekerja kelapa sawit,
+                  Pengurus Kelembagaan Pekebun, Pengurus Asosiasi Pekebun kelapa sawit, ASN dan Penyuluh</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="swiper-button-next"></div>
+          <div class="swiper-button-prev"></div>
+          <div class="swiper-pagination"></div>
+
+          <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+          <script>
+            var swiper = new Swiper(".mySwiper", {
+              loop: true, 
+              autoplay: {
+                delay: 4000, 
+                disableOnInteraction: false, 
+              },
+              pagination: {
+                el: ".swiper-pagination",
+                clickable: true, 
+              },
+              navigation: {
+                nextEl: ".swiper-button-next",
+                prevEl: ".swiper-button-prev",
+              },
+            });
+          </script>
+        </div>
+      </section>
+
+      <section id="tentang" style="padding: 64px 24px; background: rgb(255, 255, 255);">
+        <div style="max-width: 1100px; margin: 0px auto;">
+          <h2
+            style="font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 700; color: rgb(27, 94, 32); text-align: center; margin-bottom: 36px; position: relative;">
+            Tentang Beasiswa<span
+              style="display: block; width: 60px; height: 4px; background: rgb(255, 152, 0); border-radius: 2px; margin: 12px auto 0px;"></span>
+          </h2>
+          <div class="tentang-grid" style="display: grid; grid-template-columns: 1fr 420px; gap: 48px; align-items: center;">
+            <div class="tentang-prose">
+              <p>Melalui beasiswa pengembangan sumber daya manusia perkebunan kelapa
+                sawit dapat mencetak sumber daya manusia unggul dan kompeten yang tidak hanya memahami aspek teknis
+                perkebunan, tetapi juga memiliki wawasan manajerial, inovasi teknologi, serta kepedulian terhadap
+                keberlanjutan lingkungan.
+                <br><br>
+                Program ini bukan sekadar bantuan pendidikan, tetapi investasi jangka panjang untuk masa depan industri
+                kelapa sawit Indonesia yang lebih maju, berkelanjutan, dan berdaya saing.
+              </p>
+            </div>
+            <div
+              style="background: rgb(245, 245, 245); border-radius: 12px; overflow: hidden; box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 20px; border: 1px solid rgb(224, 224, 224);">
+              <img alt="Tentang Beasiswa" src="https://palma-landing-page.nos.wjv-1.neo.id/image3.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T041715Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=ef9245b06c938ff11de249554715a5f1b4a00654c31f207a56414e5f9edbfb14"
+                style="display: block; width: 100%; height: auto; object-fit: cover;">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="jalur-pendaftaran" style="padding: 64px 24px; background: rgb(249, 251, 231);">
+        <div style="max-width: 1100px; margin: 0px auto;">
+          <h2
+            style="font-size: clamp(1.3rem, 3vw, 1.9rem); font-weight: 700; color: rgb(27, 94, 32); text-align: center; margin-bottom: 36px; position: relative;">
+            Jalur Pendaftaran<span
+              style="display: block; width: 60px; height: 4px; background: rgb(255, 152, 0); border-radius: 2px; margin: 12px auto 0px;"></span>
+          </h2>
+          <p
+            style="text-align: center; color: rgb(68, 68, 68); font-size: 0.95rem; max-width: 900px; margin: -20px auto 32px;">
+            Program Beasiswa SDM Sawit terbuka bagi berbagai latar belakang yang memiliki keterkaitan dengan sektor
+            perkebunan kelapa sawit. Pilih jalur pendaftaran sesuai dengan profil Anda.</p>
+            
+          <div class="jalur-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+            
+            <div
+              style="background: rgb(255, 255, 255); border: 1px solid rgb(224, 224, 224); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 8px; transition: box-shadow 0.2s, transform 0.2s; cursor: default;">
+              <div
+                style="width: 100%; height: 220px; background: rgb(245, 245, 245); border-radius: 6px; overflow: hidden; border: 1px solid rgb(224, 224, 224);">
+                <img alt="Pekebun" src="https://palma-landing-page.nos.wjv-1.neo.id/image9.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T041822Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=ad2bffc651606fd1ac588f814f21639c6f15c3ce53d324e4103b9591e8b609f7"
+                  style="width: 100%; aspect-ratio: 10 / 10; object-fit: cover;">
+              </div>
+              <p style="font-size: 0.88rem; font-weight: 600; color: rgb(26, 26, 26); flex: 1 1 0%; line-height: 1.4;">
+                Pekebun</p>
+              <button id="btnBukaModal" class="btn-green">SELENGKAPNYA</button>
+            </div>
+            
+            <div
+              style="background: rgb(255, 255, 255); border: 1px solid rgb(224, 224, 224); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 8px; transition: box-shadow 0.2s, transform 0.2s; cursor: default;">
+              <div
+                style="width: 100%; height: 220px; background: rgb(245, 245, 245); border-radius: 6px; overflow: hidden; border: 1px solid rgb(224, 224, 224);">
+                <img alt="Keluarga Pekebun" src="https://palma-landing-page.nos.wjv-1.neo.id/image8.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T041815Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=491aeed6836ed7e3b729c7cbc817610c29be8f4ec9ec89381398cce70b7d318f"
+                  style="width: 100%; aspect-ratio: 10 / 10; object-fit: cover;">
+              </div>
+              <p style="font-size: 0.88rem; font-weight: 600; color: rgb(26, 26, 26); flex: 1 1 0%; line-height: 1.4;">
+                Keluarga Pekebun</p>
+              <button id="btnBukaModal2" class="btn-green">SELENGKAPNYA</button>
+            </div>
+            
+            <div
+              style="background: rgb(255, 255, 255); border: 1px solid rgb(224, 224, 224); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 8px; transition: box-shadow 0.2s, transform 0.2s; cursor: default;">
+              <div
+                style="width: 100%; height: 220px; background: rgb(245, 245, 245); border-radius: 6px; overflow: hidden; border: 1px solid rgb(224, 224, 224);">
+                <img alt="Karyawan/Pekerja pada Usaha Perkebunan Kelapa Sawit" src="https://palma-landing-page.nos.wjv-1.neo.id/image6.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T041750Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=609da91cecd4eb2530683e560606f2cf975bd90de673e4f04344b3737771f9c2"
+                  style="width: 100%; aspect-ratio: 10 / 10; object-fit: cover;">
+              </div>
+              <p style="font-size: 0.88rem; font-weight: 600; color: rgb(26, 26, 26); flex: 1 1 0%; line-height: 1.4;">
+                Karyawan/Pekerja pada Usaha Perkebunan Kelapa Sawit</p>
+              <button id="btnBukaModal3" class="btn-green">SELENGKAPNYA</button>
+            </div>
+            
+            <div
+              style="background: rgb(255, 255, 255); border: 1px solid rgb(224, 224, 224); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 8px; transition: box-shadow 0.2s, transform 0.2s; cursor: default;">
+              <div
+                style="width: 100%; height: 220px; background: rgb(245, 245, 245); border-radius: 6px; overflow: hidden; border: 1px solid rgb(224, 224, 224);">
+                <img alt="Keluarga Karyawan/Pekerja pada Usaha Perkebunan Kelapa Sawit"
+                  src="https://palma-landing-page.nos.wjv-1.neo.id/image7.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T041804Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=7693fddd78d0059774b6838a3142ceb37f1faf7953306250f16972d2e495bd0c" style="width: 100%; aspect-ratio: 10 / 10; object-fit: cover;">
+              </div>
+              <p style="font-size: 0.88rem; font-weight: 600; color: rgb(26, 26, 26); flex: 1 1 0%; line-height: 1.4;">
+                Keluarga Karyawan/Pekerja pada Usaha Perkebunan Kelapa Sawit</p>
+              <button id="btnBukaModal4" class="btn-green">SELENGKAPNYA</button>
+            </div>
+            
+            <div
+              style="background: rgb(255, 255, 255); border: 1px solid rgb(224, 224, 224); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 8px; transition: box-shadow 0.2s, transform 0.2s; cursor: default;">
+              <div
+                style="width: 100%; height: 220px; background: rgb(245, 245, 245); border-radius: 6px; overflow: hidden; border: 1px solid rgb(224, 224, 224);">
+                <img alt="Pengurus Kelembagaan Pekebun Kelapa Sawit" src="https://palma-landing-page.nos.wjv-1.neo.id/image11.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T041857Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=c747700cf67dc14c9c2d3af004d5b7a6bbf96623394ce74687d7e1ddb1776c34"
+                  style="width: 100%; aspect-ratio: 10 / 10; object-fit: cover;">
+              </div>
+              <p style="font-size: 0.88rem; font-weight: 600; color: rgb(26, 26, 26); flex: 1 1 0%; line-height: 1.4;">
+                Pengurus Kelembagaan Pekebun Kelapa Sawit</p>
+              <button id="btnBukaModal5" class="btn-green">SELENGKAPNYA</button>
+            </div>
+            
+            <div
+              style="background: rgb(255, 255, 255); border: 1px solid rgb(224, 224, 224); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 8px; transition: box-shadow 0.2s, transform 0.2s; cursor: default;">
+              <div
+                style="width: 100%; height: 220px; background: rgb(245, 245, 245); border-radius: 6px; overflow: hidden; border: 1px solid rgb(224, 224, 224);">
+                <img alt="Pengurus Asosiasi Pekebun Kelapa Sawit" src="https://palma-landing-page.nos.wjv-1.neo.id/image10.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T041848Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=446232fe69e8b1520bf9fc277232261a18ccf48a6b6ba63d5d05d60512b1ed26"
+                  style="width: 100%; aspect-ratio: 10 / 10; object-fit: cover;">
+              </div>
+              <p style="font-size: 0.88rem; font-weight: 600; color: rgb(26, 26, 26); flex: 1 1 0%; line-height: 1.4;">
+                Pengurus Asosiasi Pekebun Kelapa Sawit</p>
+              <button id="btnBukaModal6" class="btn-green">SELENGKAPNYA</button>
+            </div>
+            
+            <div
+              style="background: rgb(255, 255, 255); border: 1px solid rgb(224, 224, 224); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 8px; transition: box-shadow 0.2s, transform 0.2s; cursor: default;">
+              <div
+                style="width: 100%; height: 220px; background: rgb(245, 245, 245); border-radius: 6px; overflow: hidden; border: 1px solid rgb(224, 224, 224);">
+                <img alt="Aparatur Sipil Negara (ASN)"
+                  src="https://palma-landing-page.nos.wjv-1.neo.id/image5.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T041738Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=967003bc40904f2eaed84fa47c77396e71e284fb3ecfe467237bc180211abf38"
+                  style="width: 100%; aspect-ratio: 10 / 10; object-fit: cover;">
+              </div>
+              <p style="font-size: 0.88rem; font-weight: 600; color: rgb(26, 26, 26); flex: 1 1 0%; line-height: 1.4;">
+                Aparatur Sipil Negara (ASN)</p>
+              <button id="btnBukaModal7" class="btn-green">SELENGKAPNYA</button>
+            </div>
+            
+            <div
+              style="background: rgb(255, 255, 255); border: 1px solid rgb(224, 224, 224); border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: rgba(0, 0, 0, 0.08) 0px 2px 8px; transition: box-shadow 0.2s, transform 0.2s; cursor: default;">
+              <div
+                style="width: 100%; height: 220px; background: rgb(245, 245, 245); border-radius: 6px; overflow: hidden; border: 1px solid rgb(224, 224, 224);">
+                <img alt="Penyuluh " src="https://palma-landing-page.nos.wjv-1.neo.id/image.jpeg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260522T041613Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260522%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=6be98017449c2f34e9f010d62320e4dbd65f0f995aacd0e080e96ddd1d97567a"
+                  style="width: 100%; aspect-ratio: 10 / 10; object-fit: cover;">
+              </div>
+              <p style="font-size: 0.88rem; font-weight: 600; color: rgb(26, 26, 26); flex: 1 1 0%; line-height: 1.4;">
+                Penyuluh </p>
+              <button id="btnBukaModal8" class="btn-green">SELENGKAPNYA</button>
+            </div>
+            
+          </div>
+        </div>
+      </section>
+
+      <section id="kontak" style="padding: 64px 24px; background: rgb(255, 255, 255);">
+        <div class="kontak-header">
+          <h2>Kontak</h2>
+          <div class="underline"></div>
+        </div>
+        <div class="kontak-card">
+          <div class="map-side">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.7421711849447!2d106.82003747499101!3d-6.297573093691528!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f200c1520e75%3A0x7c0073ed9016773f!2sDirectorate%20General%20of%20Estate%20Crops!5e0!3m2!1sen!2sid!4v1779419501611!5m2!1sen!2sid"
+              width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <div class="info-side">
+            <h3>Direktorat Jenderal<br>Perkebunan Kementerian<br>Pertanian Republik Indonesia</h3>
+            <div class="divider"></div>
+            <div class="info-list">
+              <div class="info-item">
+                <div class="icon-box"><svg viewBox="0 0 24 24">
+                    <path
+                      d="M20 2H4c-1.1 0-1.99.9-1.99 2L2 22l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z" />
+                  </svg></div>
+                <div class="info-text"><span class="info-label">WhatsApp</span>
+                  <p class="info-value">62813 500 9963</p>
+                  <p class="info-value">62813 500 9964</p>
+                </div>
+              </div>
+              <div class="info-item">
+                <div class="icon-box"><svg viewBox="0 0 24 24">
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                  </svg></div>
+                <div class="info-text"><span class="info-label">Alamat</span>
+                  <p class="info-value">Jl. Harsono RM No.3,<br>Ragunan, Pasar Minggu,<br>Jakarta Selatan</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer
+        style="background: rgb(46, 125, 50); color: rgba(255, 255, 255, 0.85); text-align: center; padding: 28px 24px; font-size: 0.85rem; line-height: 1.9;">
+        <p>© 2026. Official Website Beasiswa SDM Sawit</p>
+      </footer>
+    </div>
+  </div>
+
+  <div id="modalPekebun" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3>Pekebun</h3>
+        </div>
+        <button id="btnTutupAtas" class="close-icon">×</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin-bottom: 20px; font-weight: normal;">Jalur Pekebun</h4>
+        <div class="modal-columns">
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Umum</h5>
+            <ul class="modal-list">
+              <li>Pas foto 4x6 dengan latar belakang dengan pakaian rapih dan formal</li>
+              <li>Kartu tanda penduduk atau surat keterangan domisili</li>
+              <li>Kartu keluarga</li>
+              <li>Akta kelahiran atau surat keterangan lahir</li>
+              <li>Surat keterangan sehat dari unit pelayanan kesehatan milik pemerintah yang ditandatangani oleh dokter</li>
+              <li>Surat keterangan hasil tes buta warna dari unit pelayanan kesehatan milik pemerintah yang ditandatangani dokter</li>
+              <li>Ijazah/surat keterangan lulus (SKL) dan rapor/laporan hasil penilaian siswa/laporan akhir sekolah bagi yang lulus pendidikan menengah (SMA/SMK/MA) atau Ijazah dan transkrip nilai bagi yang lulus pendidikan tinggi (D1/D2/D3/D4)</li>
+              <li>Surat pernyataan mengikuti pendidikan dari orang tua/wali bagi calon penerima yang belum menikah atau suami/isteri bagi calon penerima yang telah menikah <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Mendapat%20Izin%20Kuliah%20dari%20Orang%20Tua-Suami-Istri-Wali.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130739Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=acd8da470eb441d5cf8b30ecc62be73f2896668064c1bf7b3434fa5a329f4261" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bahwa calon penerima beasiswa tidak sedang menempuh perkuliahan <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Tidak%20Sedang%20Menempuh%20Perkuliahan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130745Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=85f869b51915eb30f99ca942678222bcaf0cd921382fa0edd443c4f03cf59ca1" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bermaterai bersedia mengelola kelembagaan pekebun sendiri atau kelembagaan pekebun lainnya, bekerja pada industri perkelapasawitan, menjadi penyuluh/petugas pendamping, menjadi wirausaha dibidang perkelapasawitan, setelah menyelesaikan pendidikan beasiswa <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Kesediaan%20Setelah%20Menyelesaikan%20Pendidikan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130735Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=e281f1953ffb2619a6ff6397bc54fbb6a4b4458106ef761a6e0dc5426cf3f112" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat keterangan tidak mampu secara ekonomi dari kepala desa atau yang disebut nama lain jika calon penerima tidak mampu secara ekonomi (JIKA ADA)</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Khusus</h5>
+            <ul class="modal-list">
+              <li>Legalitas lahan berupa sertipikat hak milik, surat pernyataan penguasaan fisik bidang tanah atau dasar penguasaan tanah. <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Pekebun%20atau%20Keluarga%20Pekebun/3.%20Surat%20Pernyataan%20Penguasaan%20Fisik%20Bidang%20Tanah.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130602Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=cc7ce002a56f24eaa0210932a99acc850766fe622a384cc7407ba8e2fabbc240" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan sebagai pekebun dan memiliki lahan kebun kelapa sawit bermaterai <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Pekebun%20atau%20Keluarga%20Pekebun/2.%20Format%20Surat%20Pernyataan%20Sebagai%20Pekebun%20dan%20Memiliki%20Kebun%20Kelapa%20Sawit.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130557Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=79ffcff4d8d36c846031da57a8b5fe63fd20705480c3b1e98585f63c4faca5a2" target="_blank" class="link-download">Download Template</a></li>
+              <li>Dalam hal, legalitas lahan berupa sertipikat hak milik berbeda dengan identitas pekebun, dilengkapi dengan surat keterangan dari kelapa desa atau yang disebut nama lain <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Pekebun%20atau%20Keluarga%20Pekebun/1.%20Format%20Surat%20Keterangan%20Beda%20Nama%20Bagi%20SHM.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130545Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=5b53a46e175b516dd0a93dc28e039e7a0c417aad0c0e32e4b0e699ecc2d25b19" target="_blank" class="link-download">Download Template</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnTutupBawah" class="btn-outline">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal2" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3>Keluarga Dari Pekebun</h3>
+        </div>
+        <button id="btnTutupAtas2" class="close-icon">×</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin-bottom: 20px; font-weight: normal;">Jalur Keluarga dari Pekebun</h4>
+        <div class="modal-columns">
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Umum</h5>
+            <ul class="modal-list">
+              <li>Pas foto 4x6 dengan latar belakang dengan pakaian rapih dan formal</li>
+              <li>Kartu tanda penduduk atau surat keterangan domisili</li>
+              <li>Kartu keluarga</li>
+              <li>Akta kelahiran atau surat keterangan lahir</li>
+              <li>Surat keterangan sehat dari unit pelayanan kesehatan milik pemerintah yang ditandatangani oleh dokter</li>
+              <li>Surat keterangan hasil tes buta warna dari unit pelayanan kesehatan milik pemerintah yang ditandatangani dokter</li>
+              <li>Ijazah/surat keterangan lulus (SKL) dan rapor/laporan hasil penilaian siswa/laporan akhir sekolah bagi yang lulus pendidikan menengah (SMA/SMK/MA) atau Ijazah dan transkrip nilai bagi yang lulus pendidikan tinggi (D1/D2/D3/D4)</li>
+              <li>Surat pernyataan mengikuti pendidikan dari orang tua/wali bagi calon penerima yang belum menikah atau suami/isteri bagi calon penerima yang telah menikah <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Mendapat%20Izin%20Kuliah%20dari%20Orang%20Tua-Suami-Istri-Wali.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130739Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=acd8da470eb441d5cf8b30ecc62be73f2896668064c1bf7b3434fa5a329f4261" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bahwa calon penerima beasiswa tidak sedang menempuh perkuliahan <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Tidak%20Sedang%20Menempuh%20Perkuliahan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130745Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=85f869b51915eb30f99ca942678222bcaf0cd921382fa0edd443c4f03cf59ca1" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bermaterai bersedia mengelola kelembagaan pekebun sendiri atau kelembagaan pekebun lainnya, bekerja pada industri perkelapasawitan, menjadi penyuluh/petugas pendamping, menjadi wirausaha dibidang perkelapasawitan, setelah menyelesaikan pendidikan beasiswa <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Kesediaan%20Setelah%20Menyelesaikan%20Pendidikan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130735Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=e281f1953ffb2619a6ff6397bc54fbb6a4b4458106ef761a6e0dc5426cf3f112" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat keterangan tidak mampu secara ekonomi dari kepala desa atau yang disebut nama lain jika calon penerima tidak mampu secara ekonomi (JIKA ADA)</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Khusus</h5>
+            <ul class="modal-list">
+              <li>Legalitas lahan berupa sertipikat hak milik, surat pernyataan penguasaan fisik bidang tanah atau dasar penguasaan tanah <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Pekebun%20atau%20Keluarga%20Pekebun/3.%20Surat%20Pernyataan%20Penguasaan%20Fisik%20Bidang%20Tanah.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130602Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=cc7ce002a56f24eaa0210932a99acc850766fe622a384cc7407ba8e2fabbc240" target="_blank" class="link-download">Download Template</a></li>
+              <li>Pernyataan sebagai pekebun dan memiliki lahan kebun kelapa sawit bermaterai. <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Pekebun%20atau%20Keluarga%20Pekebun/2.%20Format%20Surat%20Pernyataan%20Sebagai%20Pekebun%20dan%20Memiliki%20Kebun%20Kelapa%20Sawit.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130557Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=79ffcff4d8d36c846031da57a8b5fe63fd20705480c3b1e98585f63c4faca5a2" target="_blank" class="link-download">Download Template</a></li>
+              <li>Dalam hal legalitas lahan berupa sertipikat hak milik berbeda dengan identitas pekebun, dilengkapi dengan surat keterangan dari kepala desa atau yang disebut nama lain <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Pekebun%20atau%20Keluarga%20Pekebun/1.%20Format%20Surat%20Keterangan%20Beda%20Nama%20Bagi%20SHM.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130545Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=5b53a46e175b516dd0a93dc28e039e7a0c417aad0c0e32e4b0e699ecc2d25b19" target="_blank" class="link-download">Download Template</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnTutupBawah2" class="btn-outline">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal3" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3>Karyawan/Pekerja pada Usaha Perkebunan Kelapa Sawit</h3>
+        </div>
+        <button id="btnTutupAtas3" class="close-icon">×</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin-bottom: 20px; font-weight: normal;">Jalur Karyawan/Pekerja pada Usaha Perkebunan Kelapa Sawit</h4>
+        <div class="modal-columns">
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Umum</h5>
+            <ul class="modal-list">
+              <li>Pas foto 4x6 dengan latar belakang dengan pakaian rapih dan formal</li>
+              <li>Kartu tanda penduduk atau surat keterangan domisili</li>
+              <li>Kartu keluarga</li>
+              <li>Akta kelahiran atau surat keterangan lahir</li>
+              <li>Surat keterangan sehat dari unit pelayanan kesehatan milik pemerintah yang ditandatangani oleh dokter</li>
+              <li>Surat keterangan hasil tes buta warna dari unit pelayanan kesehatan milik pemerintah yang ditandatangani dokter</li>
+              <li>Ijazah/surat keterangan lulus (SKL) dan rapor/laporan hasil penilaian siswa/laporan akhir sekolah bagi yang lulus pendidikan menengah (SMA/SMK/MA) atau Ijazah dan transkrip nilai bagi yang lulus pendidikan tinggi (D1/D2/D3/D4)</li>
+              <li>Surat pernyataan mengikuti pendidikan dari orang tua/wali bagi calon penerima yang belum menikah atau suami/isteri bagi calon penerima yang telah menikah <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Mendapat%20Izin%20Kuliah%20dari%20Orang%20Tua-Suami-Istri-Wali.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130739Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=acd8da470eb441d5cf8b30ecc62be73f2896668064c1bf7b3434fa5a329f4261" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bahwa calon penerima beasiswa tidak sedang menempuh perkuliahan <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Tidak%20Sedang%20Menempuh%20Perkuliahan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130745Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=85f869b51915eb30f99ca942678222bcaf0cd921382fa0edd443c4f03cf59ca1" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bermaterai bersedia mengelola kelembagaan pekebun sendiri atau kelembagaan pekebun lainnya, bekerja pada industri perkelapasawitan, menjadi penyuluh/petugas pendamping, menjadi wirausaha dibidang perkelapasawitan, setelah menyelesaikan pendidikan beasiswa <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Kesediaan%20Setelah%20Menyelesaikan%20Pendidikan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130735Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=e281f1953ffb2619a6ff6397bc54fbb6a4b4458106ef761a6e0dc5426cf3f112" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat keterangan tidak mampu secara ekonomi dari kepala desa atau yang disebut nama lain jika calon penerima tidak mampu secara ekonomi (JIKA ADA)</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Khusus</h5>
+            <ul class="modal-list">
+              <li>Surat izin/tugas belajar dari pimpinan unit/atasan langsung (untuk karyawan/pekerja tetap WAJIB dilengkapi). <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Karyawan/3.%20Format%20Surat%20Izin%20dari%20Pimpinan%20Perusahaan%20atau%20Koperasi.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130507Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=4a943d6dfdb0a131511b37a492618511404e454eb01b61376b59f35045b505cf" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat keterangan bekerja dari pemilik usaha/pemberi kerja/pimpinan unit kerja yang menyatakan bahwa yang bersangkutan telah bekerja minimal selama 2 tahun untuk karyawan/pekerja pada usaha perkebunan kelapa sawit <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Karyawan/2.%20Format%20Surat%20Keterangan%20Telah%20Bekerja%202%20tahun%20dari%20Perusahaan%20atau%20Koperasi.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130503Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=5833b41dfaf58d69eb9a04c9e3a728198e80219bb6f1dac6c0dd79e50ecc1926" target="_blank" class="link-download">Download Template (Perusahaan)</a> atau surat keterangan bekerja dari pemilik usaha/pemberi kerja/pimpinan unit kerja dan diketahui oleh kepala desa atau yang disebut nama lain yang menyatakan bahwa yang bersangkutan telah bekerja minimal selama 2 tahun untuk karyawan/pekerja dengan upah harian/borongan. <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Karyawan/1.%20Format%20Surat%20Keterangan%20Telah%20Bekerja%202%20tahun%20Perorangan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130457Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=2a4cf583ed792c116d0f05bf8b6268bf6546912bf9e579126d41dc52d3ca565a" target="_blank" class="link-download">Download Template (Perorangan)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnTutupBawah3" class="btn-outline">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal4" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3>Keluarga Karyawan/Pekerja pada Usaha Perkebunan Kelapa Sawit</h3>
+        </div>
+        <button id="btnTutupAtas4" class="close-icon">×</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin-bottom: 20px; font-weight: normal;">Jalur Keluarga Karyawan/Pekerja pada Usaha Perkebunan Kelapa Sawit</h4>
+        <div class="modal-columns">
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Umum</h5>
+            <ul class="modal-list">
+              <li>Pas foto 4x6 dengan latar belakang dengan pakaian rapih dan formal</li>
+              <li>Kartu tanda penduduk atau surat keterangan domisili</li>
+              <li>Kartu keluarga</li>
+              <li>Akta kelahiran atau surat keterangan lahir</li>
+              <li>Surat keterangan sehat dari unit pelayanan kesehatan milik pemerintah yang ditandatangani oleh dokter</li>
+              <li>Surat keterangan hasil tes buta warna dari unit pelayanan kesehatan milik pemerintah yang ditandatangani dokter</li>
+              <li>Ijazah/surat keterangan lulus (SKL) dan rapor/laporan hasil penilaian siswa/laporan akhir sekolah bagi yang lulus pendidikan menengah (SMA/SMK/MA) atau Ijazah dan transkrip nilai bagi yang lulus pendidikan tinggi (D1/D2/D3/D4)</li>
+              <li>Surat pernyataan mengikuti pendidikan dari orang tua/wali bagi calon penerima yang belum menikah atau suami/isteri bagi calon penerima yang telah menikah <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Mendapat%20Izin%20Kuliah%20dari%20Orang%20Tua-Suami-Istri-Wali.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130739Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=acd8da470eb441d5cf8b30ecc62be73f2896668064c1bf7b3434fa5a329f4261" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bahwa calon penerima beasiswa tidak sedang menempuh perkuliahan <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Tidak%20Sedang%20Menempuh%20Perkuliahan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130745Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=85f869b51915eb30f99ca942678222bcaf0cd921382fa0edd443c4f03cf59ca1" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bermaterai bersedia mengelola kelembagaan pekebun sendiri atau kelembagaan pekebun lainnya, bekerja pada industri perkelapasawitan, menjadi penyuluh/petugas pendamping, menjadi wirausaha dibidang perkelapasawitan, setelah menyelesaikan pendidikan beasiswa <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Kesediaan%20Setelah%20Menyelesaikan%20Pendidikan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130735Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=e281f1953ffb2619a6ff6397bc54fbb6a4b4458106ef761a6e0dc5426cf3f112" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat keterangan tidak mampu secara ekonomi dari kepala desa atau yang disebut nama lain jika calon penerima tidak mampu secara ekonomi (JIKA ADA)</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Khusus</h5>
+            <ul class="modal-list">
+              <li>Surat keterangan bekerja dari pemilik usaha/pemberi kerja/pimpinan unit kerja yang menyatakan bahwa yang bersangkutan telah bekerja minimal selama 2 tahun untuk karyawan/pekerja pada usaha perkebunan kelapa sawit <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Keluarga%20Karyawan/2.%20Format%20Surat%20Keterangan%20Telah%20Bekerja%202%20tahun%20di%20Perusahaan%20atau%20Koperasi.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130525Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=7ab1e30a5a84625f66e370007a8d66bb272e3adec3a0cb81d1808918c81acc6d" target="_blank" class="link-download">Download Template (Perusahaan)</a> atau surat keterangan bekerja dari pemilik usaha/pemberi kerja/pimpinan unit kerja dan diketahui oleh kepala desa atau yang disebut nama lain yang menyatakan bahwa yang bersangkutan telah bekerja minimal selama 2 tahun untuk karyawan/pekerja dengan upah harian/borongan. <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Keluarga%20Karyawan/1.%20Format%20Surat%20Keterangan%20Telah%20Bekerja%202%20tahun%20di%20Perorangan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130513Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=07aec49a8580f7a4448f17dd51926bb03c7364b9226666981b646a259054c78b" target="_blank" class="link-download">Download Template (Perorangan)</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnTutupBawah4" class="btn-outline">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal5" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3>Pengurus Kelembagaan Pekebun Kelapa Sawit</h3>
+        </div>
+        <button id="btnTutupAtas5" class="close-icon">×</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin-bottom: 20px; font-weight: normal;">Jalur Pengurus Kelembagaan Pekebun Kelapa Sawit</h4>
+        <div class="modal-columns">
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Umum</h5>
+            <ul class="modal-list">
+              <li>Pas foto 4x6 dengan latar belakang dengan pakaian rapih dan formal</li>
+              <li>Kartu tanda penduduk atau surat keterangan domisili</li>
+              <li>Kartu keluarga</li>
+              <li>Akta kelahiran atau surat keterangan lahir</li>
+              <li>Surat keterangan sehat dari unit pelayanan kesehatan milik pemerintah yang ditandatangani oleh dokter</li>
+              <li>Surat keterangan hasil tes buta warna dari unit pelayanan kesehatan milik pemerintah yang ditandatangani dokter</li>
+              <li>Ijazah/surat keterangan lulus (SKL) dan rapor/laporan hasil penilaian siswa/laporan akhir sekolah bagi yang lulus pendidikan menengah (SMA/SMK/MA) atau Ijazah dan transkrip nilai bagi yang lulus pendidikan tinggi (D1/D2/D3/D4)</li>
+              <li>Surat pernyataan mengikuti pendidikan dari orang tua/wali bagi calon penerima yang belum menikah atau suami/isteri bagi calon penerima yang telah menikah <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Mendapat%20Izin%20Kuliah%20dari%20Orang%20Tua-Suami-Istri-Wali.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130739Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=acd8da470eb441d5cf8b30ecc62be73f2896668064c1bf7b3434fa5a329f4261" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bahwa calon penerima beasiswa tidak sedang menempuh perkuliahan <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Tidak%20Sedang%20Menempuh%20Perkuliahan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130745Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=85f869b51915eb30f99ca942678222bcaf0cd921382fa0edd443c4f03cf59ca1" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bermaterai bersedia mengelola kelembagaan pekebun sendiri atau kelembagaan pekebun lainnya, bekerja pada industri perkelapasawitan, menjadi penyuluh/petugas pendamping, menjadi wirausaha dibidang perkelapasawitan, setelah menyelesaikan pendidikan beasiswa <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Kesediaan%20Setelah%20Menyelesaikan%20Pendidikan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130735Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=e281f1953ffb2619a6ff6397bc54fbb6a4b4458106ef761a6e0dc5426cf3f112" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat keterangan tidak mampu secara ekonomi dari kepala desa atau yang disebut nama lain jika calon penerima tidak mampu secara ekonomi (JIKA ADA)</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Khusus</h5>
+            <ul class="modal-list">
+              <li>Surat penetapan/keputusan legalitas kepengurusan kelembagaan pekebun kelapa sawit <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Pengurus%20Kelembagaan%20Pekebun%20Kelapa%20Sawit/Format%20Surat%20Keterangan%20Sebagai%20Pengurus%20Kelembagaan%20Selama%20Min%202%20Tahun.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130635Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=32ddef083a95b95d76ee66103b571ff1dce71e7d488e29765f6755d89f852aeb" target="_blank" class="link-download">Download Template</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnTutupBawah5" class="btn-outline">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal6" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3>Pengurus Asosiasi Pekebun Kelapa Sawit</h3>
+        </div>
+        <button id="btnTutupAtas6" class="close-icon">×</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin-bottom: 20px; font-weight: normal;">Pengurus Asosiasi Pekebun Kelapa Sawit</h4>
+        <div class="modal-columns">
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Umum</h5>
+            <ul class="modal-list">
+              <li>Pas foto 4x6 dengan latar belakang dengan pakaian rapih dan formal</li>
+              <li>Kartu tanda penduduk atau surat keterangan domisili</li>
+              <li>Kartu keluarga</li>
+              <li>Akta kelahiran atau surat keterangan lahir</li>
+              <li>Surat keterangan sehat dari unit pelayanan kesehatan milik pemerintah yang ditandatangani oleh dokter</li>
+              <li>Surat keterangan hasil tes buta warna dari unit pelayanan kesehatan milik pemerintah yang ditandatangani dokter</li>
+              <li>Ijazah/surat keterangan lulus (SKL) dan rapor/laporan hasil penilaian siswa/laporan akhir sekolah bagi yang lulus pendidikan menengah (SMA/SMK/MA) atau Ijazah dan transkrip nilai bagi yang lulus pendidikan tinggi (D1/D2/D3/D4)</li>
+              <li>Surat pernyataan mengikuti pendidikan dari orang tua/wali bagi calon penerima yang belum menikah atau suami/isteri bagi calon penerima yang telah menikah <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Mendapat%20Izin%20Kuliah%20dari%20Orang%20Tua-Suami-Istri-Wali.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130739Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=acd8da470eb441d5cf8b30ecc62be73f2896668064c1bf7b3434fa5a329f4261" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bahwa calon penerima beasiswa tidak sedang menempuh perkuliahan <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Tidak%20Sedang%20Menempuh%20Perkuliahan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130745Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=85f869b51915eb30f99ca942678222bcaf0cd921382fa0edd443c4f03cf59ca1" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bermaterai bersedia mengelola kelembagaan pekebun sendiri atau kelembagaan pekebun lainnya, bekerja pada industri perkelapasawitan, menjadi penyuluh/petugas pendamping, menjadi wirausaha dibidang perkelapasawitan, setelah menyelesaikan pendidikan beasiswa <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Kesediaan%20Setelah%20Menyelesaikan%20Pendidikan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130735Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=e281f1953ffb2619a6ff6397bc54fbb6a4b4458106ef761a6e0dc5426cf3f112" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat keterangan tidak mampu secara ekonomi dari kepala desa atau yang disebut nama lain jika calon penerima tidak mampu secara ekonomi (JIKA ADA)</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Khusus</h5>
+            <ul class="modal-list">
+              <li>Surat penetapan/keputusan legalitas kepengurusan asosiasi pekebun kelapa sawit <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20Pengurus%20Asosiasi%20Pekebun%20Kelapa%20Sawit/Format%20Surat%20Keterangan%20Sebagai%20Pengurus%20Asosiasi%20Selama%20Min%202%20Tahun.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130629Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=41e8495381997ce23ed55e9accc4c02eaf05522c5f70058c39b9b6adac499af5" target="_blank" class="link-download">Download Template</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnTutupBawah6" class="btn-outline">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal7" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3>Aparatur Sipil Negara (ASN)</h3>
+        </div>
+        <button id="btnTutupAtas7" class="close-icon">×</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin-bottom: 20px; font-weight: normal;">Jalur Aparatur Sipil Negara (ASN)</h4>
+        <div class="modal-columns">
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Umum</h5>
+            <ul class="modal-list">
+              <li>Pas foto 4x6 dengan latar belakang dengan pakaian rapih dan formal</li>
+              <li>Kartu tanda penduduk atau surat keterangan domisili</li>
+              <li>Kartu keluarga</li>
+              <li>Akta kelahiran atau surat keterangan lahir</li>
+              <li>Surat keterangan sehat dari unit pelayanan kesehatan milik pemerintah yang ditandatangani oleh dokter</li>
+              <li>Surat keterangan hasil tes buta warna dari unit pelayanan kesehatan milik pemerintah yang ditandatangani dokter</li>
+              <li>Ijazah/surat keterangan lulus (SKL) dan rapor/laporan hasil penilaian siswa/laporan akhir sekolah bagi yang lulus pendidikan menengah (SMA/SMK/MA) atau Ijazah dan transkrip nilai bagi yang lulus pendidikan tinggi (D1/D2/D3/D4)</li>
+              <li>Surat pernyataan mengikuti pendidikan dari orang tua/wali bagi calon penerima yang belum menikah atau suami/isteri bagi calon penerima yang telah menikah <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Mendapat%20Izin%20Kuliah%20dari%20Orang%20Tua-Suami-Istri-Wali.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130739Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=acd8da470eb441d5cf8b30ecc62be73f2896668064c1bf7b3434fa5a329f4261" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bahwa calon penerima beasiswa tidak sedang menempuh perkuliahan <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Tidak%20Sedang%20Menempuh%20Perkuliahan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130745Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=85f869b51915eb30f99ca942678222bcaf0cd921382fa0edd443c4f03cf59ca1" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bermaterai bersedia mengelola kelembagaan pekebun sendiri atau kelembagaan pekebun lainnya, bekerja pada industri perkelapasawitan, menjadi penyuluh/petugas pendamping, menjadi wirausaha dibidang perkelapasawitan, setelah menyelesaikan pendidikan beasiswa <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Kesediaan%20Setelah%20Menyelesaikan%20Pendidikan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130735Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=e281f1953ffb2619a6ff6397bc54fbb6a4b4458106ef761a6e0dc5426cf3f112" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat keterangan tidak mampu secara ekonomi dari kepala desa atau yang disebut nama lain jika calon penerima tidak mampu secara ekonomi (JIKA ADA)</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Khusus</h5>
+            <ul class="modal-list">
+              <li>SK Pengangkatan sebagai ASN</li>
+              <li>Surat keterangan komitmen dari Pejabat yang membidangi Sumber Daya Manusia Unit Kerja Asal untuk ditugaskan kembali pada bidang Usaha Perkebunan Kelapa Sawit setelah lulus <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Jalur%20ASN/Format%20Surat%20Keterangan%20Komitmen%20Dari%20Pejabat%20Yang%20Mengurusi%20SDM.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130404Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=1cc2f85fa486ff354424d615b31ccfb130cd5f3556cdbfc6e246c2ea1180e1b2" target="_blank" class="link-download">Download Template</a></li>
+              <li>Keputusan tugas belajar dari Pejabat Pembina Kepegawaian Unit Kerja Asal</li>
+              <li>Surat penugasan di unit kerja yang membidangi perkebunan kelapa sawit</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnTutupBawah7" class="btn-outline">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal8" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <h3>Penyuluh</h3>
+        </div>
+        <button id="btnTutupAtas8" class="close-icon">×</button>
+      </div>
+      <div class="modal-body">
+        <h4 style="margin-bottom: 20px; font-weight: normal;">Jalur Penyuluh</h4>
+        <div class="modal-columns">
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Umum</h5>
+            <ul class="modal-list">
+              <li>Pas foto 4x6 dengan latar belakang dengan pakaian rapih dan formal</li>
+              <li>Kartu tanda penduduk atau surat keterangan domisili</li>
+              <li>Kartu keluarga</li>
+              <li>Akta kelahiran atau surat keterangan lahir</li>
+              <li>Surat keterangan sehat dari unit pelayanan kesehatan milik pemerintah yang ditandatangani oleh dokter</li>
+              <li>Surat keterangan hasil tes buta warna dari unit pelayanan kesehatan milik pemerintah yang ditandatangani dokter</li>
+              <li>Ijazah/surat keterangan lulus (SKL) dan rapor/laporan hasil penilaian siswa/laporan akhir sekolah bagi yang lulus pendidikan menengah (SMA/SMK/MA) atau Ijazah dan transkrip nilai bagi yang lulus pendidikan tinggi (D1/D2/D3/D4)</li>
+              <li>Surat pernyataan mengikuti pendidikan dari orang tua/wali bagi calon penerima yang belum menikah atau suami/isteri bagi calon penerima yang telah menikah <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Mendapat%20Izin%20Kuliah%20dari%20Orang%20Tua-Suami-Istri-Wali.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130739Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=acd8da470eb441d5cf8b30ecc62be73f2896668064c1bf7b3434fa5a329f4261" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bahwa calon penerima beasiswa tidak sedang menempuh perkuliahan <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Tidak%20Sedang%20Menempuh%20Perkuliahan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130745Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=85f869b51915eb30f99ca942678222bcaf0cd921382fa0edd443c4f03cf59ca1" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat pernyataan bermaterai bersedia mengelola kelembagaan pekebun sendiri atau kelembagaan pekebun lainnya, bekerja pada industri perkelapasawitan, menjadi penyuluh/petugas pendamping, menjadi wirausaha dibidang perkelapasawitan, setelah menyelesaikan pendidikan beasiswa <a href="https://palma-landing-page.nos.wjv-1.neo.id/persyaratan/Persyaratan%20Umum/Format%20Surat%20Pernyataan%20Kesediaan%20Setelah%20Menyelesaikan%20Pendidikan.docx?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20260524T130735Z&X-Amz-SignedHeaders=host&X-Amz-Expires=604799&X-Amz-Credential=21b7a692674d8f999515%2F20260524%2Fus-east-1%2Fs3%2Faws4_request&X-Amz-Signature=e281f1953ffb2619a6ff6397bc54fbb6a4b4458106ef761a6e0dc5426cf3f112" target="_blank" class="link-download">Download Template</a></li>
+              <li>Surat keterangan tidak mampu secara ekonomi dari kepala desa atau yang disebut nama lain jika calon penerima tidak mampu secara ekonomi (JIKA ADA)</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h5 class="title-section">📄 Persyaratan Khusus</h5>
+            <ul class="modal-list">
+              <li>Surat Keputusan pengangkatan sebagai penyuluh</li>
+              <li>Surat Penugasan pada wilayah perkebunan kelapa sawit oleh pejabat yang berwenang</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button id="btnTutupBawah8" class="btn-outline">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("modalPekebun");
+    const modal2 = document.getElementById("modal2");
+    const modal3 = document.getElementById("modal3");
+    const modal4 = document.getElementById("modal4");
+    const modal5 = document.getElementById("modal5");
+    const modal6 = document.getElementById("modal6");
+    const modal7 = document.getElementById("modal7");
+    const modal8 = document.getElementById("modal8");
+    const btnBuka = document.getElementById("btnBukaModal");
+    const btnBuka2 = document.getElementById("btnBukaModal2");
+    const btnBuka3 = document.getElementById("btnBukaModal3");
+    const btnBuka4 = document.getElementById("btnBukaModal4");
+    const btnBuka5 = document.getElementById("btnBukaModal5");
+    const btnBuka6 = document.getElementById("btnBukaModal6");
+    const btnBuka7 = document.getElementById("btnBukaModal7");
+    const btnBuka8 = document.getElementById("btnBukaModal8");
+    
+    const btnTutupAtas = document.getElementById("btnTutupAtas");
+    const btnTutupAtas2 = document.getElementById("btnTutupAtas2");
+    const btnTutupAtas3 = document.getElementById("btnTutupAtas3");
+    const btnTutupAtas4 = document.getElementById("btnTutupAtas4");
+    const btnTutupAtas5 = document.getElementById("btnTutupAtas5");
+    const btnTutupAtas6 = document.getElementById("btnTutupAtas6");
+    const btnTutupAtas7 = document.getElementById("btnTutupAtas7");
+    const btnTutupAtas8 = document.getElementById("btnTutupAtas8");
+    
+    const btnTutupBawah = document.getElementById("btnTutupBawah");
+    const btnTutupBawah2 = document.getElementById("btnTutupBawah2");
+    const btnTutupBawah3 = document.getElementById("btnTutupBawah3");
+    const btnTutupBawah4 = document.getElementById("btnTutupBawah4");
+    const btnTutupBawah5 = document.getElementById("btnTutupBawah5");
+    const btnTutupBawah6 = document.getElementById("btnTutupBawah6");
+    const btnTutupBawah7 = document.getElementById("btnTutupBawah7");
+    const btnTutupBawah8 = document.getElementById("btnTutupBawah8");
+
+    btnBuka.addEventListener("click", function () { modal.style.display = "flex"; });
+    btnBuka2.addEventListener("click", function () { modal2.style.display = "flex"; });
+    btnBuka3.addEventListener("click", function () { modal3.style.display = "flex"; });
+    btnBuka4.addEventListener("click", function () { modal4.style.display = "flex"; });
+    btnBuka5.addEventListener("click", function () { modal5.style.display = "flex"; });
+    btnBuka6.addEventListener("click", function () { modal6.style.display = "flex"; });
+    btnBuka7.addEventListener("click", function () { modal7.style.display = "flex"; });
+    btnBuka8.addEventListener("click", function () { modal8.style.display = "flex"; });
+
+    btnTutupAtas.addEventListener("click", function () { modal.style.display = "none"; });
+    btnTutupAtas2.addEventListener("click", function () { modal2.style.display = "none"; });
+    btnTutupAtas3.addEventListener("click", function () { modal3.style.display = "none"; });
+    btnTutupAtas4.addEventListener("click", function () { modal4.style.display = "none"; });
+    btnTutupAtas5.addEventListener("click", function () { modal5.style.display = "none"; });
+    btnTutupAtas6.addEventListener("click", function () { modal6.style.display = "none"; });
+    btnTutupAtas7.addEventListener("click", function () { modal7.style.display = "none"; });
+    btnTutupAtas8.addEventListener("click", function () { modal8.style.display = "none"; });
+
+    btnTutupBawah.addEventListener("click", function () { modal.style.display = "none"; });
+    btnTutupBawah2.addEventListener("click", function () { modal2.style.display = "none"; });
+    btnTutupBawah3.addEventListener("click", function () { modal3.style.display = "none"; });
+    btnTutupBawah4.addEventListener("click", function () { modal4.style.display = "none"; });
+    btnTutupBawah5.addEventListener("click", function () { modal5.style.display = "none"; });
+    btnTutupBawah6.addEventListener("click", function () { modal6.style.display = "none"; });
+    btnTutupBawah7.addEventListener("click", function () { modal7.style.display = "none"; });
+    btnTutupBawah8.addEventListener("click", function () { modal8.style.display = "none"; });
+
+    window.addEventListener("click", function (event) {
+      if (event.target === modal) { modal.style.display = "none"; }
+      if (event.target === modal2) { modal2.style.display = "none"; }
+      if (event.target === modal3) { modal3.style.display = "none"; }
+      if (event.target === modal4) { modal4.style.display = "none"; }
+      if (event.target === modal5) { modal5.style.display = "none"; }
+      if (event.target === modal6) { modal6.style.display = "none"; }
+      if (event.target === modal7) { modal7.style.display = "none"; }
+      if (event.target === modal8) { modal8.style.display = "none"; }
+    });
+  </script>
+</body>
+</html>
